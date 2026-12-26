@@ -1,18 +1,18 @@
 {
-  "versionName": "1.2.0",
-  "versionCode": 6,
+  "versionName": "1.3.1",
+  "versionCode": 8,
   "packageName": "com.umedjon.livetranslator",
   "minSdk": 29,
-  "size": 537593,
-  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.2.0/Live-Translator-1.2.0.apk",
-  "sha256": "95ed9a25a5f7c68084e3287d81cfa6fb6355f39501bb800e7b7a8d31edd61ece",
+  "size": 708879,
+  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.3.1/Live-Translator-1.3.1.apk",
+  "sha256": "ceb95133cdef9648f39ef4ebd3d8225eba0633d49500f562dcab3325139a3928",
   "certificateSha256": "9f84112cff295a42100489801ec07dcb1b7c8e1f754107d846acbcba5f5aec83",
-  "changelog": "В настройках звука можно выбрать скорость озвучки от 1.0x до 2.0x без переподключения к Gemini. Если перевод отстаёт от видео или быстрой речи, озвучка плавно ускоряется, затем возвращается к выбранной скорости. Автоускорение включено по умолчанию. Для постоянного темпа выключите его.",
+  "changelog": "Переводчик накапливает запас звука перед ускорением и реже меняет темп речи. При перебоях сети стартовый буфер увеличивается. Кратковременная перегрузка отправки больше не прерывает соединение. При восстановлении интернета переводчик сразу повторяет подключение. Исправлено ложное предупреждение о блокировке захвата во время доигрывания перевода.",
   "changelogs": {
-    "ru": "В настройках звука можно выбрать скорость озвучки от 1.0x до 2.0x без переподключения к Gemini. Если перевод отстаёт от видео или быстрой речи, озвучка плавно ускоряется, затем возвращается к выбранной скорости. Автоускорение включено по умолчанию. Для постоянного темпа выключите его.",
-    "en": "Choose a translation playback speed from 1.0x to 2.0x in Audio settings without reconnecting to Gemini. When the translation falls behind video or fast speech, playback gradually speeds up and then returns to your chosen speed. Automatic speed adjustment is on by default. Turn it off for a fixed speed."
+    "ru": "Переводчик накапливает запас звука перед ускорением и реже меняет темп речи. При перебоях сети стартовый буфер увеличивается. Кратковременная перегрузка отправки больше не прерывает соединение. При восстановлении интернета переводчик сразу повторяет подключение. Исправлено ложное предупреждение о блокировке захвата во время доигрывания перевода.",
+    "en": "The translator buffers speech before speeding up and changes playback speed less often. The startup buffer grows when the network is unstable. Brief upload congestion no longer disconnects the session. The translator retries immediately when connectivity returns. Fixed a false capture warning while the translation was still playing."
   },
   "ready": true,
-  "tagName": "v1.2.0",
-  "publishedAt": "2026-12-26T13:47:54Z"
+  "tagName": "v1.3.1",
+  "publishedAt": "2026-12-26T17:56:55Z"
 }
