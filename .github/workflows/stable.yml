@@ -1,0 +1,49 @@
+name: Refresh published update metadata
+on:
+  release:
+    types: [published, released, unpublished, deleted]
+permissions:
+  contents: write
+concurrency:
+  group: stable-channel
+  cancel-in-progress: false
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Validate latest public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/UMEDJON12/live-translator-updates/releases/latest > "$RUNNER_TEMP/latest.json"
+          tag=$(jq -er 'select(.draft == false and .prerelease == false) | .tag_name' "$RUNNER_TEMP/latest.json")
+          [[ "$tag" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          gh release download "$tag" --pattern update.json --dir "$RUNNER_TEMP"
+          mkdir -p updates
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          folder = pathlib.Path(os.environ["RUNNER_TEMP"])
+          release = json.loads((folder/"latest.json").read_text())
+          info = json.loads((folder/"update.json").read_text())
+          tag = release["tag_name"]
+          assert info["packageName"] == "com.umedjon.livetranslator"
+          assert tag == "v" + info["versionName"]
+          assert info["certificateSha256"] == "9f84112cff295a42100489801ec07dcb1b7c8e1f754107d846acbcba5f5aec83"
+          assert re.fullmatch("[0-9a-f]{64}",info["sha256"])
+          name = "Live-Translator-" + tag[1:] + ".apk"
+          asset = next(a for a in release["assets"] if a["name"] == name)
+          assert asset["state"] == "uploaded" and asset["size"] == info["size"] > 0
+          assert asset["browser_download_url"] == info["apkUrl"]
+          if asset.get("digest"):
+              assert asset["digest"] == "sha256:" + info["sha256"]
+          info.update(ready=True,tagName=tag,publishedAt=release["published_at"])
+          pathlib.Path("updates/stable.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/stable.json
+          git diff --cached --quiet || { git commit -m "Refresh stable metadata for $tag" && git push origin main; }
