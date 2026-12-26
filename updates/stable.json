@@ -1,18 +1,18 @@
 {
-  "versionName": "1.3.1",
-  "versionCode": 8,
+  "versionName": "1.4.0",
+  "versionCode": 9,
   "packageName": "com.umedjon.livetranslator",
   "minSdk": 29,
-  "size": 708879,
-  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.3.1/Live-Translator-1.3.1.apk",
-  "sha256": "ceb95133cdef9648f39ef4ebd3d8225eba0633d49500f562dcab3325139a3928",
+  "size": 748703,
+  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.4.0/Live-Translator-1.4.0.apk",
+  "sha256": "0e1e93de7b56cc83663b781eb6b37612479eccbd069c43f6ff84265fa2c70642",
   "certificateSha256": "9f84112cff295a42100489801ec07dcb1b7c8e1f754107d846acbcba5f5aec83",
-  "changelog": "Переводчик накапливает запас звука перед ускорением и реже меняет темп речи. При перебоях сети стартовый буфер увеличивается. Кратковременная перегрузка отправки больше не прерывает соединение. При восстановлении интернета переводчик сразу повторяет подключение. Исправлено ложное предупреждение о блокировке захвата во время доигрывания перевода.",
+  "changelog": "Переводчик приглушает фильм во время озвучки и возвращает громкость примерно через полсекунды после реплики. Фильтр реже срабатывает на гул и удары. При стабильном соединении стартовый буфер постепенно уменьшается до 250–300 мс. В каталоге можно искать голоса по имени, полу и описанию, слушать примеры до выбора и повторять их из кэша.",
   "changelogs": {
-    "ru": "Переводчик накапливает запас звука перед ускорением и реже меняет темп речи. При перебоях сети стартовый буфер увеличивается. Кратковременная перегрузка отправки больше не прерывает соединение. При восстановлении интернета переводчик сразу повторяет подключение. Исправлено ложное предупреждение о блокировке захвата во время доигрывания перевода.",
-    "en": "The translator buffers speech before speeding up and changes playback speed less often. The startup buffer grows when the network is unstable. Brief upload congestion no longer disconnects the session. The translator retries immediately when connectivity returns. Fixed a false capture warning while the translation was still playing."
+    "ru": "Переводчик приглушает фильм во время озвучки и возвращает громкость примерно через полсекунды после реплики. Фильтр реже срабатывает на гул и удары. При стабильном соединении стартовый буфер постепенно уменьшается до 250–300 мс. В каталоге можно искать голоса по имени, полу и описанию, слушать примеры до выбора и повторять их из кэша.",
+    "en": "The translator lowers movie audio during speech and restores it about half a second after each line. The input filter rejects more rumble and impacts. On stable connections the startup buffer gradually drops to 250–300 ms. Search voices by name, gender or description, listen before choosing and replay cached previews."
   },
   "ready": true,
-  "tagName": "v1.3.1",
-  "publishedAt": "2026-12-26T17:56:55Z"
+  "tagName": "v1.4.0",
+  "publishedAt": "2026-12-26T20:19:33Z"
 }
