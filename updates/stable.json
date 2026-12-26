@@ -1,18 +1,18 @@
 {
-  "versionName": "1.4.0",
-  "versionCode": 9,
+  "versionName": "1.4.1",
+  "versionCode": 10,
   "packageName": "com.umedjon.livetranslator",
   "minSdk": 29,
-  "size": 748703,
-  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.4.0/Live-Translator-1.4.0.apk",
-  "sha256": "0e1e93de7b56cc83663b781eb6b37612479eccbd069c43f6ff84265fa2c70642",
+  "size": 750871,
+  "apkUrl": "https://github.com/UMEDJON12/live-translator-updates/releases/download/v1.4.1/Live-Translator-1.4.1.apk",
+  "sha256": "9c154dc394506dc638f409adf731a99dc4bb510509dd8953d614bc59614dcec0",
   "certificateSha256": "9f84112cff295a42100489801ec07dcb1b7c8e1f754107d846acbcba5f5aec83",
-  "changelog": "Переводчик приглушает фильм во время озвучки и возвращает громкость примерно через полсекунды после реплики. Фильтр реже срабатывает на гул и удары. При стабильном соединении стартовый буфер постепенно уменьшается до 250–300 мс. В каталоге можно искать голоса по имени, полу и описанию, слушать примеры до выбора и повторять их из кэша.",
+  "changelog": "При отставании перевода приложение сокращает лишнюю тишину между репликами. На стабильной сети стартовый буфер постепенно снижается до 300–400 мс. Громкость фильма больше не подскакивает на коротких вдохах переводчика. В диагностике видно, сколько тишины убрано.",
   "changelogs": {
-    "ru": "Переводчик приглушает фильм во время озвучки и возвращает громкость примерно через полсекунды после реплики. Фильтр реже срабатывает на гул и удары. При стабильном соединении стартовый буфер постепенно уменьшается до 250–300 мс. В каталоге можно искать голоса по имени, полу и описанию, слушать примеры до выбора и повторять их из кэша.",
-    "en": "The translator lowers movie audio during speech and restores it about half a second after each line. The input filter rejects more rumble and impacts. On stable connections the startup buffer gradually drops to 250–300 ms. Search voices by name, gender or description, listen before choosing and replay cached previews."
+    "ru": "При отставании перевода приложение сокращает лишнюю тишину между репликами. На стабильной сети стартовый буфер постепенно снижается до 300–400 мс. Громкость фильма больше не подскакивает на коротких вдохах переводчика. В диагностике видно, сколько тишины убрано.",
+    "en": "When translation falls behind, the app shortens excess silence between lines. On stable connections the startup buffer gradually drops to 300–400 ms. Movie audio stays lowered through short breaths. Diagnostics show how much silence was removed."
   },
   "ready": true,
-  "tagName": "v1.4.0",
-  "publishedAt": "2026-12-26T20:19:33Z"
+  "tagName": "v1.4.1",
+  "publishedAt": "2026-12-26T20:31:39Z"
 }
